@@ -1,0 +1,8 @@
+#!/bin/sh
+# Stamp the script URLs in index.html with a fresh ?v= so players' browsers fetch the new code
+# after a deploy. Only when game code is in the commit, so README-only commits don't churn it.
+# Install once per clone:  git config core.hooksPath tools/hooks
+if git diff --cached --name-only | grep -qE '^(js/|index\.html)'; then
+  node tools/bump.js || exit 1
+  git add index.html
+fi
